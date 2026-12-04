@@ -12,7 +12,8 @@
             <ColumnDefinition Width="{DynamicResource Mutable_VolumeCellWidth}" />
         </Grid.ColumnDefinitions>
         <Grid Grid.Column="0" Margin="{StaticResource DeviceOrAppIconMargin}">
-            <Border Width="{DynamicResource Mutable_AppIconSize}"
+            <Border x:Name="IconRoot"
+                    Width="{DynamicResource Mutable_AppIconSize}"
                     Height="{DynamicResource Mutable_AppIconSize}"
                     HorizontalAlignment="Center">
                 <Border.Style>

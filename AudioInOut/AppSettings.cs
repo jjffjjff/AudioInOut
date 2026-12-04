@@ -131,7 +131,7 @@ namespace AudioInOut
 
         public bool IsExpanded
         {
-            get => _settings.Get("IsExpanded", false);
+            get => _settings.Get("IsExpanded", true);
             set => _settings.Set("IsExpanded", value);
         }
 
