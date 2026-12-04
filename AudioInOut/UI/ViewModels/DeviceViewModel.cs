@@ -285,7 +285,7 @@ namespace AudioInOut.UI.ViewModels
         public bool CanAcceptApp(IAppItemViewModel app)
         {
             var source = app?.Parent as DeviceViewModel;
-            return source != null && app.IsMovable && !ReferenceEquals(source, this) && source.IsRecording == IsRecording;
+            return source != null && app.IsMovable && !Apps.Contains(app) && source.IsRecording == IsRecording;
         }
 
         public void MoveAppHere(IAppItemViewModel app)

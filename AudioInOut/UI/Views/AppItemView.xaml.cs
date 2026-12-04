@@ -15,7 +15,7 @@ namespace AudioInOut.UI.Views
             InitializeComponent();
 
             PreviewMouseRightButtonUp += (_, __) => OpenPopup();
-            PreviewMouseLeftButtonDown += OnDragMouseDown;
+            AddHandler(PreviewMouseLeftButtonDownEvent, new MouseButtonEventHandler(OnDragMouseDown), true);
             PreviewMouseMove += OnDragMouseMove;
             PreviewMouseLeftButtonUp += (_, __) => _dragStart = null;
             Loaded += (_, __) =>
@@ -38,7 +38,7 @@ namespace AudioInOut.UI.Views
 
         private void OnDragMouseMove(object sender, MouseEventArgs e)
         {
-            if (_dragStart == null || e.LeftButton != MouseButtonState.Pressed || App == null || !App.IsMovable)
+            if (_dragStart == null || e.LeftButton != MouseButtonState.Pressed || App == null || !App.IsMovable || App.IsExpanded)
             {
                 return;
             }
