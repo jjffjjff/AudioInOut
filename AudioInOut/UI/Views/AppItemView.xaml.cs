@@ -78,7 +78,7 @@ namespace AudioInOut.UI.Views
         {
             private const int WS_EX_TRANSPARENT = 0x00000020;
             private const int WS_EX_NOACTIVATE = 0x08000000;
-            private const int CursorOffset = 16;
+            private const int CursorOffset = 4;
 
             [DllImport("user32.dll")]
             [return: MarshalAs(UnmanagedType.Bool)]
