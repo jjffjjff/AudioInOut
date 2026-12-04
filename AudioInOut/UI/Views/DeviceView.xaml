@@ -154,5 +154,22 @@
                       AutomationProperties.Name="{x:Static resx:Resources.AppsListAccessibleText}"
                       ItemsSource="{Binding Device.Apps, Mode=OneWay}" />
         </Border>
+
+        <!-- Drag and drop highlight: accent outline while an app hovers over this device. -->
+        <Border Grid.RowSpan="2"
+                BorderThickness="2"
+                IsHitTestVisible="False"
+                Theme:Brush.BorderBrush="SystemAccent">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsDropTarget, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+        </Border>
     </Grid>
 </UserControl>

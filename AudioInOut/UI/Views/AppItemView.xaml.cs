@@ -15,6 +15,9 @@ namespace AudioInOut.UI.Views
             InitializeComponent();
 
             PreviewMouseRightButtonUp += (_, __) => OpenPopup();
+            PreviewMouseLeftButtonDown += OnDragMouseDown;
+            PreviewMouseMove += OnDragMouseMove;
+            PreviewMouseLeftButtonUp += (_, __) => _dragStart = null;
             Loaded += (_, __) =>
             {
                 var container = this.FindVisualParent<ListViewItem>();
@@ -23,6 +26,44 @@ namespace AudioInOut.UI.Views
                     container.PreviewKeyDown += OnPreviewKeyDown;
                 }
             };
+        }
+
+        private Point? _dragStart;
+
+        // Sliders keep their own drag; everything else on the row (icon, name, background) starts an app drag.
+        private void OnDragMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            _dragStart = IsInsideSlider(e.OriginalSource as DependencyObject) ? (Point?)null : e.GetPosition(this);
+        }
+
+        private void OnDragMouseMove(object sender, MouseEventArgs e)
+        {
+            if (_dragStart == null || e.LeftButton != MouseButtonState.Pressed || App == null || !App.IsMovable)
+            {
+                return;
+            }
+
+            var delta = e.GetPosition(this) - _dragStart.Value;
+            if (System.Math.Abs(delta.X) < SystemParameters.MinimumHorizontalDragDistance &&
+                System.Math.Abs(delta.Y) < SystemParameters.MinimumVerticalDragDistance)
+            {
+                return;
+            }
+
+            _dragStart = null;
+            DragDrop.DoDragDrop(this, new DataObject(DeviceView.AppDragFormat, App), DragDropEffects.Move);
+        }
+
+        private static bool IsInsideSlider(DependencyObject source)
+        {
+            while (source != null)
+            {
+                if (source is Slider) return true;
+                source = (source is System.Windows.Media.Visual || source is System.Windows.Media.Media3D.Visual3D)
+                    ? System.Windows.Media.VisualTreeHelper.GetParent(source)
+                    : LogicalTreeHelper.GetParent(source);
+            }
+            return false;
         }
 
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)

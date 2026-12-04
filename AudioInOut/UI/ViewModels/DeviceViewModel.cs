@@ -278,6 +278,23 @@ namespace AudioInOut.UI.ViewModels
         }
 
         public void MakeDefaultDevice() => _deviceManager.Default = _device;
+
+        public bool IsRecording => _device.Parent.Kind == AudioDeviceKind.Recording.ToString();
+
+        // Drag and drop routing: an app can land on any other device of the same kind (output or input).
+        public bool CanAcceptApp(IAppItemViewModel app)
+        {
+            var source = app?.Parent as DeviceViewModel;
+            return source != null && app.IsMovable && !ReferenceEquals(source, this) && source.IsRecording == IsRecording;
+        }
+
+        public void MoveAppHere(IAppItemViewModel app)
+        {
+            if (CanAcceptApp(app) && _parent.TryGetTarget(out var parent))
+            {
+                parent.MoveAppToDevice(app, this);
+            }
+        }
         public void IncrementVolume(int delta) => Volume += delta;
         public override string ToString() => AccessibleName;
     }

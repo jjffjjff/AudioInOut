@@ -23,9 +23,21 @@ namespace AudioInOut.UI.Views
         public static readonly DependencyProperty IsAppListVisibleProperty =
             DependencyProperty.Register("IsAppListVisible", typeof(bool), typeof(DeviceView), new PropertyMetadata(true));
 
+        public const string AppDragFormat = "AudioInOut.AppItem";
+
+        public bool IsDropTarget { get { return (bool)GetValue(IsDropTargetProperty); } set { SetValue(IsDropTargetProperty, value); } }
+        public static readonly DependencyProperty IsDropTargetProperty =
+            DependencyProperty.Register("IsDropTarget", typeof(bool), typeof(DeviceView), new PropertyMetadata(false));
+
         public DeviceView()
         {
             InitializeComponent();
+
+            GridRoot.AllowDrop = true;
+            GridRoot.DragEnter += OnAppDragOver;
+            GridRoot.DragOver += OnAppDragOver;
+            GridRoot.DragLeave += (_, __) => IsDropTarget = false;
+            GridRoot.Drop += OnAppDrop;
 
             DeviceListItem.PreviewKeyDown += OnPreviewKeyDown;
             DeviceListItem.PreviewMouseRightButtonUp += (_, __) => OpenPopup();
@@ -93,6 +105,30 @@ namespace AudioInOut.UI.Views
             {
                 SystemSoundsHelper.PlayBeepSound.Execute(null);
             }
+        }
+
+        private IAppItemViewModel GetDraggedApp(DragEventArgs e)
+        {
+            return e.Data.GetDataPresent(AppDragFormat) ? e.Data.GetData(AppDragFormat) as IAppItemViewModel : null;
+        }
+
+        private void OnAppDragOver(object sender, DragEventArgs e)
+        {
+            var canDrop = Device != null && Device.CanAcceptApp(GetDraggedApp(e));
+            e.Effects = canDrop ? DragDropEffects.Move : DragDropEffects.None;
+            IsDropTarget = canDrop;
+            e.Handled = true;
+        }
+
+        private void OnAppDrop(object sender, DragEventArgs e)
+        {
+            IsDropTarget = false;
+            var app = GetDraggedApp(e);
+            if (Device != null && Device.CanAcceptApp(app))
+            {
+                Device.MoveAppHere(app);
+            }
+            e.Handled = true;
         }
 
         private void OpenPopup()
