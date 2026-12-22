@@ -2,28 +2,19 @@
   <img src="banner.svg" alt="AudioInOut" width="500"/>
 </div>
 
-> **Windows only** — requires Windows 10 or later.
+Windows tray app that lets you:
+- switch the default **output** device from the tray
+- switch the default **input** device from the tray
+- set per-app volume
+- set per-app output device
+- use a floating mixer, detachable from the flyout, with native pin-to-top
 
-System tray utility for switching audio devices and controlling per-app volume. Lives in the taskbar notification area.
+Windows 10 or later. `AudioInOut-Setup.exe` installs per user without admin rights, `AudioInOut.exe` runs portable, `AudioInOut-translations.zip` adds the translated UI.
 
 <div align="center">
-  <img src="screenshots/tray-menu.png" alt="AudioInOut tray menu" width="260"/>
+  <img src="screenshots/tray-menu.png" alt="The AudioInOut tray menu: output and input device lists above per-app volume sliders" width="260"/>
 </div>
 
-- Switch default **output device** (speakers/headphones) from the tray
-- Switch default **input device** (microphone) from the tray
-- Per-app **volume control** — set levels independently per running app
-- **Floating mixer** — detachable volume panel
-- Adapts to Windows **light and dark** theme
+## Credits
 
-## Download
-
-[→ Latest release](https://github.com/jjffjjff/AudioInOut/releases/latest)
-
-Run `AudioInOut-Setup.exe` — per-user install, no admin rights needed, optional start with Windows, includes all translations.
-
-Portable alternative: `AudioInOut.exe` alone, or `AudioInOut-translations.zip` for a translated UI.
-
-## Credits and license
-
-AudioInOut is a fork of [EarTrumpet](https://github.com/File-New-Project/EarTrumpet) by Rafael Rivera, Dave Amenta and contributors. Released under the [MIT License](LICENSE) (includes upstream's Excluded Entities clause).
+Fork of [EarTrumpet](https://github.com/File-New-Project/EarTrumpet) by Rafael Rivera, Dave Amenta and contributors. [MIT](LICENSE), carrying upstream's Excluded Entities clause, which names three companies and is why GitHub reports the license as `NOASSERTION`.
